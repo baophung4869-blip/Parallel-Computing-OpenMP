@@ -26,8 +26,8 @@ Parallel Computing Project – Vector Dot Product and SHA-256 Performance Analys
 
 | Thành viên | Nhánh | Bàn giao |
 |---|---|---|
-| Phùng Ngọc Bảo | feature/a1, feature/experiments | A1, thống kê, biểu đồ, chương 1, 3, 5 |
-| Nguyễn Long Dương | feature/a2-validation | Kiểm chứng A2, tài liệu, slide, chương 2, 4, 6 |
+| Phùng Ngọc Bảo | feature/a1, feature/experiments | Code A1 tuần tự và OpenMP, thống kê, chương 1, 3, 5 |
+| Nguyễn Long Dương | feature/a2-validation | Code kiểm chứng SHA-256 tuần tự và OpenMP, script biểu đồ, chương 2, 4, 6 |
 
 Xem [checklist B và B.1](docs/checklist.md), [phiếu môi trường](docs/environment.md), [nguồn và giấy phép](docs/SOURCES.md) và [khai báo AI](AI_USAGE.md).
 

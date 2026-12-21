@@ -1,0 +1,11 @@
+build/
+*.o
+*.exe
+*.aux
+*.out
+*.toc
+*.log
+*.lof
+*.lot
+__pycache__/
+.env

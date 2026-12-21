@@ -1,0 +1,277 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{report}
+\usepackage{fontspec}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}\setsansfont{Liberation Sans}}{\setmainfont{TeX Gyre Termes}\setsansfont{TeX Gyre Heros}}
+\usepackage[left=3cm,right=2.2cm,top=2.8cm,bottom=2.6cm,headheight=18pt]{geometry}
+\usepackage{tikz,fancyhdr,tabularx,booktabs,titlesec,amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+% Thay cả phần \dotfill hoặc \ldots bên trong ngoặc nhọn bằng thông tin thật.
+\newcommand{\GV}{\dotfill}
+\newcommand{\Lop}{\dotfill}
+\newcommand{\Nhom}{\ldots}
+\newcommand{\Ky}{2026.1}
+\newcommand{\TenA}{\dotfill}
+\newcommand{\MaA}{\dotfill}
+\newcommand{\TenB}{\dotfill}
+\newcommand{\MaB}{\dotfill}
+\newcommand{\TenC}{\dotfill}
+\newcommand{\MaC}{\dotfill}
+
+\definecolor{Red}{RGB}{206,22,40}
+\definecolor{Yellow}{RGB}{242,193,8}
+\definecolor{FamiBlue}{RGB}{2,105,171}
+\renewcommand{\listfigurename}{Danh mục hình}
+\renewcommand{\listtablename}{Danh mục bảng}
+\setcounter{secnumdepth}{2}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\setcounter{tocdepth}{1}
+\newcommand{\trang}{\fancyhf{}\lhead{HUST \quad Khoa Toán -- Tin}\rhead{Lập trình tính toán song song}\lfoot{Nhóm \Nhom}\rfoot{\thepage}\renewcommand{\footrulewidth}{.5pt}}
+\fancypagestyle{plain}{\trang}
+\pagestyle{fancy}\trang
+\titleformat{\chapter}[display]{\sffamily\bfseries\color{Red}}{\large Chương \thechapter}{5pt}{\huge}
+\titlespacing*{\chapter}{0pt}{0pt}{16pt}
+\titleformat{\section}{\sffamily\large\bfseries\color{FamiBlue}}{\thesection}{.7em}{}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\linespread{1.15}
+\renewcommand{\arraystretch}{1.35}
+\newcommand{\goiy}[1]{\par{\color{FamiBlue}\itshape #1\par}}
+\newcommand{\phan}[1]{\chapter*{#1}\phantomsection\addcontentsline{toc}{chapter}{#1}}
+\begin{document}
+\pagenumbering{gobble}
+\begin{tikzpicture}[overlay, remember picture, shift=(current page.north west), x={(current page.north east)}, y={(current page.south west)}]
+\fill[fill=Red] (0.8,0)-|(0,0.3)--cycle;
+\fill[fill=Red] (0.7,0)-|(0,0.2)--cycle;
+\fill[fill=Red] (0.6,0)-|(0,0.1)--cycle;
+\fill[fill=Yellow!80, fill opacity=0.75] (0,0.15)--++(0.2,0.35)--++(-0.1,0.3)--++(-0.2,-0.3);
+\fill[fill=Yellow!80] (0.2,0.55)--++(-0.3,0.3)--++(0,0.15)--++(0.05,0)--++(0.35,-0.25);
+\fill [fill=Red] (0.7,1)-|(1,0.8)--cycle;
+\fill [fill=Red] (0.7,1)-|(1,0.9)--cycle;
+\fill [fill=Red] (0.7,1)-|(1,0.95)--cycle;
+
+\node[anchor=east,align=right,font=\sffamily\bfseries\Large,color=FamiBlue] at (.95,.23) {ĐẠI HỌC BÁCH KHOA HÀ NỘI\\[4pt]KHOA TOÁN -- TIN};
+\node[anchor=east,font=\sffamily\bfseries\Large,color=Red] at (.95,.36) {LẬP TRÌNH TÍNH TOÁN SONG SONG};
+\node[anchor=east,align=right,font=\sffamily\bfseries\large,color=Red] at (.95,.47) {BÁO CÁO CUỐI KỲ\\[6pt]ĐÁNH GIÁ HIỆU NĂNG VỚI OPENMP\\[3pt]A1. Tích vô hướng hai vector\\A2. Brute-force mật khẩu sử dụng SHA-256};
+\node[anchor=north east] at (.95,.585) {
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{4cm}p{6cm}p{2.7cm}@{}}
+\textbf{Giảng viên}&\multicolumn{2}{p{9cm}}{\GV}\\
+\textbf{Mã lớp}&\multicolumn{2}{p{9cm}}{\Lop}\\
+\textbf{Nhóm \Nhom}&\textbf{Họ và tên}&\textbf{MSSV}\\
+&\TenA&\MaA\\&\TenB&\MaB\\&\TenC&\MaC
+\end{tabular}};
+\node at (.5,.9) {\textbf{Học kỳ \Ky}};
+\end{tikzpicture}
+\thispagestyle{empty}\null\clearpage
+
+\pagenumbering{roman}
+\phan{Lời mở đầu}
+Một phép tính có thể được chia cho nhiều luồng, nhưng thời gian chạy còn phụ thuộc vào chi phí phân công và tổng hợp kết quả. Báo cáo tìm hiểu vấn đề này qua hai bài toán của học phần Lập trình tính toán song song.
+
+Ở bài A1, nhóm xem xét cách tính tổng các tích thành phần của hai vector. Ở bài A2, nhóm khảo sát thời gian thực thi trên dữ liệu mật khẩu giả lập. Hai bài sử dụng chung các tiêu chí về thời gian và tính đúng đắn để thuận tiện cho việc đối chiếu.
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\begingroup
+\let\clearpage\relax
+\listoffigures
+\listoftables
+\phan{Danh mục từ viết tắt}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule CPU & Bộ xử lý trung tâm\\
+OpenMP & Open Multi-Processing\\
+PCAM & Partitioning, Communication, Agglomeration, Mapping\\
+SHA-256 & Hàm băm thuộc họ SHA-2 có đầu ra 256 bit\\
+WSL & Windows Subsystem for Linux\\\bottomrule
+\end{tabularx}
+\endgroup
+\phan{Phân công công việc}
+% Điều chỉnh các nhiệm vụ gợi ý theo phân công thật.
+\begin{tabularx}{\linewidth}{@{}p{4.4cm}p{2.4cm}X@{}}
+\toprule
+\textbf{Họ và tên}&\textbf{MSSV}&\textbf{Nhiệm vụ dự kiến}\\\midrule
+\TenA&\MaA&Thực nghiệm, thống kê, biểu đồ, chương 5 và 6.\\[8pt]
+\TenB&\MaB&Kiểm chứng A2, chương 2 và 4, tổng hợp slide.\\[8pt]
+\TenC&\MaC&A1, kiểm thử, script chạy, chương 1 và 3.\\\bottomrule
+\end{tabularx}
+
+Cả nhóm cùng rà soát báo cáo và slide. Mỗi thành viên đối chiếu số liệu trong báo cáo với nhật ký thực nghiệm trước khi nộp.
+
+\clearpage\pagenumbering{arabic}
+% ==================== CHƯƠNG 1 ====================
+\chapter{Tổng quan đề tài}
+\section{Đặt vấn đề}
+Khi chia một phép tính thành nhiều phần, thời gian tiết kiệm được có thể nhỏ hơn thời gian điều phối các luồng. Do đó, một câu hỏi cần trả lời bằng thực nghiệm là với quy mô dữ liệu nào thì việc dùng nhiều luồng bắt đầu mang lại lợi ích.
+\section{Mục tiêu đề tài}
+Nhóm xây dựng phương án tính tích vô hướng bằng OpenMP, kiểm tra kết quả so với bản tuần tự và khảo sát cơ cấu thời gian của bài A2.
+\section{Đối tượng và phạm vi nghiên cứu}
+Phạm vi của báo cáo là tính toán trên CPU trong môi trường bộ nhớ chia sẻ. Dữ liệu A2 gồm các chuỗi kiểm thử do nhóm tạo, không gắn với tài khoản người dùng.
+\section{Phương pháp thực hiện}
+Nhóm sử dụng PCAM để trình bày thiết kế, kiểm tra đầu ra và đối chiếu các phép đo có cùng điều kiện thực nghiệm.
+\section{Cấu trúc báo cáo}
+Chương 2 trình bày nền tảng lý thuyết. Chương 3 và 4 lần lượt trình bày A1 và A2. Chương 5 tập hợp kết quả thực nghiệm. Chương 6 tổng kết và nêu hướng phát triển.
+
+% ==================== CHƯƠNG 2 ====================
+\chapter{Cơ sở lý thuyết}
+\section{Tổng quan về tính toán song song}
+Các tác vụ độc lập có thể thực hiện đồng thời. Quan hệ phụ thuộc dữ liệu quyết định thời điểm các tác vụ cần trao đổi kết quả.
+\section{Kiến trúc bộ nhớ chia sẻ}
+Các luồng có thể đọc chung dữ liệu đầu vào. Khi nhiều luồng cùng ghi vào một vị trí nhớ, chương trình cần bảo đảm tính đúng đắn của phép cập nhật.
+\section{Mô hình lập trình OpenMP}
+OpenMP sử dụng các chỉ thị để xác định vùng song song, phân chia vòng lặp và đồng bộ các luồng.
+\section{Phương pháp thiết kế PCAM}
+PCAM gồm bốn bước là phân rã công việc, xác định nhu cầu giao tiếp, gom nhóm tác vụ và ánh xạ công việc lên tài nguyên xử lý.
+\section{Các chiến lược lập lịch trong OpenMP}
+\subsection{Static Scheduling}
+Các khối vòng lặp được phân cho các luồng theo quy tắc xác định trước.
+\subsection{Dynamic Scheduling}
+Khi hoàn tất một khối, luồng yêu cầu khối tiếp theo nếu còn việc.
+\subsection{Guided Scheduling}
+Kích thước khối được cấp giảm dần theo số vòng lặp còn lại, có xét kích thước tối thiểu.
+\section{Các chỉ số đánh giá hiệu năng}
+\subsection{Thời gian thực thi}
+Gọi $T_s$ là thời gian của bản tuần tự và $T_p$ là thời gian của bản song song chạy với $p$ luồng trên cùng đầu vào.
+\subsection{Hệ số tăng tốc}
+$S_p=T_s/T_p$ cho biết bản song song nhanh gấp bao nhiêu lần so với mốc tuần tự.
+\subsection{Hiệu suất}
+$E_p=(S_p/p)\times 100\%$ biểu diễn tỷ lệ giữa hệ số tăng tốc thực tế và mức tăng tốc tuyến tính.
+\subsection{Thông lượng}
+Với $W$ đơn vị công việc hoàn thành trong $T$ giây, thông lượng bằng $W/T$. Khi báo cáo cần ghi rõ đơn vị công việc.
+\section{Định luật Amdahl}
+Với khối lượng công việc cố định, nếu phần tuần tự chiếm tỷ lệ $f$ và phần còn lại tăng tốc tuyến tính, hệ số tăng tốc lý tưởng là
+\[
+ S_p=\frac{1}{f+(1-f)/p}.
+\]
+Tỷ lệ thời gian của một hàm trong lần chạy tuần tự chưa cho biết giá trị của $f$.
+
+% ==================== CHƯƠNG 3 ====================
+\chapter{A1. Tích vô hướng hai vector}
+\section{Phát biểu bài toán}
+Với $x,y\in\mathbb{R}^N$, cần tính $d=\sum_{i=1}^N x_i y_i$.
+\section{Thiết kế dữ liệu đầu vào và đầu ra}
+Nhóm dự kiến sinh hai vector với hạt giống ngẫu nhiên cố định. Đầu ra gồm giá trị tích vô hướng và thời gian thực thi.
+\section{Thuật toán tuần tự}
+Khởi tạo tổng bằng 0, sau đó duyệt các chỉ số và cộng từng tích $x_i y_i$ vào tổng.
+\section{Phân tích độ phức tạp}
+Bản tuần tự có thời gian $\Theta(N)$ và sử dụng $\Theta(1)$ bộ nhớ phụ ngoài hai vector.
+\section{Thiết kế thuật toán song song theo PCAM}
+\subsection{Partitioning -- Phân rã}
+Mỗi cặp phần tử cùng chỉ số tạo ra một tích độc lập.
+\subsection{Communication -- Giao tiếp}
+Các luồng đọc hai vector dùng chung và tích lũy tổng riêng.
+\subsection{Agglomeration -- Gom nhóm}
+Gom các chỉ số liên tiếp thành từng đoạn để mỗi luồng đọc dữ liệu theo thứ tự lưu trữ.
+\subsection{Mapping -- Ánh xạ}
+Phương án đề xuất phân các đoạn cho các luồng theo lịch tĩnh.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[every node/.style={draw=FamiBlue,rounded corners,inner sep=6pt}]
+\node (a) at (-3,0) {$1,\ldots,4$};
+\node (b) at (3,0) {$5,\ldots,8$};
+\node (c) at (-3,-1.4) {Luồng 1 tính $s_1$};
+\node (d) at (3,-1.4) {Luồng 2 tính $s_2$};
+\node (e) at (0,-2.9) {$d=s_1+s_2$};
+\foreach \i/\j in {a/c,b/d,c/e,d/e}{\draw[->] (\i)--(\j);}
+\end{tikzpicture}
+\caption{Ví dụ phân chia tám cặp phần tử cho hai luồng}
+\end{figure}
+\section{Cài đặt bằng OpenMP}
+Phép giảm tổng \texttt{reduction(+:sum)} kết hợp các tổng riêng khi kết thúc vòng lặp.
+\section{Kiểm chứng tính đúng đắn}
+Ví dụ, với $x=(1,2,3)$ và $y=(4,5,6)$, kết quả kỳ vọng là $32$. Với số thực, thứ tự cộng có thể làm thay đổi sai số làm tròn.
+\goiy{Điền sai số cho phép và kết quả kiểm thử thực tế.}
+
+% ==================== CHƯƠNG 4 ====================
+\chapter{A2. Brute-force mật khẩu sử dụng SHA-256}
+\section{Giới thiệu bài toán và ý nghĩa trong an toàn thông tin}
+Bài A2 khảo sát thời gian thực thi của chương trình kiểm thử trên các chuỗi giả lập. Các phép đo chỉ phản ánh điều kiện của thí nghiệm.
+\section{Cơ sở lý thuyết}
+\subsection{Tổng quan về Brute-force}
+Vét cạn là phương pháp xét các khả năng trong một miền hữu hạn. Điều kiện dừng ảnh hưởng đến khối lượng công việc thực tế.
+\subsection{Hàm băm SHA-256}
+SHA-256 nhận thông điệp đầu vào và trả về giá trị băm 256 bit, thường được viết dưới dạng 64 chữ số thập lục phân.
+\section{Phát biểu bài toán và phạm vi thử nghiệm}
+Nhóm khảo sát tỷ lệ thời gian băm và thời gian còn lại khi chạy tuần tự với chuỗi dài 6 ký tự.
+\section{Thiết kế dữ liệu đầu vào và đầu ra}
+Nhật ký ghi nhận ba kích thước tập ký tự là 26, 56 và 62. Đầu ra gồm trạng thái kiểm thử và các đại lượng thời gian tính theo giây.
+\section{Khảo sát quá trình thực thi tuần tự}
+\subsection{Phương pháp đo thời gian}
+Mỗi cấu hình trong bảng kết quả được đại diện bởi một lần đo trên một luồng.
+\subsection{Thời gian thực hiện hàm băm}
+Ký hiệu $T_h$ là thời gian do chương trình báo cáo ở trường \texttt{Hash time}.
+\subsection{Thời gian xử lý vòng lặp}
+Phần còn lại $T_r=T-T_h$ có thể bao gồm chi phí đo thời gian và các thao tác khác trong vòng lặp.
+\subsection{Phân tích tỷ lệ thời gian thực thi}
+Hai tỷ lệ lần lượt là $100T_h/T$ và $100T_r/T$, tính theo phần trăm. Bảng~\ref{tab:a2} trình bày số liệu đã làm tròn.
+\section{Kiểm chứng tính đúng đắn của hàm băm}
+\goiy{Ghi nguồn bộ kiểm thử, số mẫu đã đối chiếu và kết quả kiểm tra của nhóm.}
+\section{Giới hạn thực nghiệm và ý nghĩa bảo mật}
+Dữ liệu giả lập cho phép khảo sát một chương trình cụ thể. Kết quả chưa đủ để suy rộng ra mức độ an toàn của hệ thống xác thực thực tế.
+
+% ==================== CHƯƠNG 5 ====================
+\chapter{Thực nghiệm và đánh giá hiệu năng}
+\section{Môi trường thực nghiệm}
+\subsection{Cấu hình phần cứng}
+Theo nhật ký, máy sử dụng Intel Core i5-12450HX. WSL nhận diện 12 bộ xử lý logic và 7,6 GiB bộ nhớ.
+\subsection{Môi trường phần mềm}
+Nhật ký ghi nhận Ubuntu 26.04.1 LTS trên WSL và GCC 15.2.0.
+\section{Thiết lập và phương pháp thực nghiệm}
+Kế hoạch A1 gồm $N\in\{10^4,10^6,10^7\}$ với 1, 2, 4 và 8 luồng. Mỗi cấu hình dự kiến chạy ít nhất 5 lần trên cùng đầu vào.
+\section{Kết quả thực nghiệm A1}
+\goiy{Điền thời gian trung vị theo giây. Dấu gạch ngang biểu thị số liệu chưa có.}
+\begin{table}[ht]\centering
+\caption{Thời gian tính tích vô hướng theo số luồng}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule $N$&Tuần tự&1 luồng&2 luồng&4 luồng&8 luồng\\\midrule
+$10^4$&--&--&--&--&--\\
+$10^6$&--&--&--&--&--\\
+$10^7$&--&--&--&--&--\\\bottomrule
+\end{tabular*}\end{table}
+\section{Kết quả thực nghiệm A2}
+\begin{table}[h]
+\centering
+\caption{Thời gian và tỷ lệ theo nhật ký thực nghiệm}\label{tab:a2}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule
+Số ký tự&Tổng (s)&Băm (s)&Còn lại (s)&Băm (\%)&Còn lại (\%)\\\midrule
+26&134,436&121,420&13,017&90,32&9,68\\
+56&11\,047,235&9\,956,754&1\,090,482&90,13&9,87\\
+62&15\,917,199&14\,256,884&1\,660,315&89,57&10,43\\\bottomrule
+\end{tabular*}
+\end{table}
+
+
+\section{Phân tích thời gian thực thi}
+Thời gian băm chiếm từ 89,57\% đến 90,32\% trong ba quan sát A2. Tập 26 ký tự sử dụng lần đo đầu tiên.
+\section{Đánh giá hệ số tăng tốc và hiệu suất}
+\goiy{Chỉ điền các chỉ số khi có kết quả tuần tự và song song cùng điều kiện.}
+\section{So sánh đặc điểm tính toán của hai bài toán}
+A1 có số cặp phần tử xác định theo $N$. Với A2, cần biết số phần tử thực tế đã xử lý trước khi so sánh thông lượng.
+\section{Phân tích sai số và giới hạn thực nghiệm}
+Cấu hình thứ hai hiển thị 56 ký tự dù tên chương trình gợi ý 52. Bảng sử dụng giá trị hiển thị. Một quan sát mỗi cấu hình chưa đủ để đánh giá độ biến thiên giữa các lần đo.
+
+% ==================== CHƯƠNG 6 ====================
+\chapter{Kết luận và hướng phát triển}
+\section{Tổng kết kết quả đạt được}
+Ba lần đo được chọn cho A2 đều ghi nhận thời gian băm chiếm xấp xỉ 90\% tổng thời gian. Kết quả này mô tả cơ cấu thời gian ở chế độ tuần tự.
+\goiy{Bổ sung kết luận A1 và các kết quả song song sau khi có số liệu.}
+\section{Những hạn chế}
+Chưa có đủ số liệu để kết luận về khả năng mở rộng theo số luồng của hai bài toán.
+\section{Hướng phát triển}
+Nhóm có thể kiểm tra độ ổn định của kết quả trên các hệ thống CPU khác nhau và công bố dữ liệu đo kèm cấu hình thực nghiệm.
+\phan{Tài liệu tham khảo}
+\goiy{Điền các tài liệu nhóm thực sự sử dụng. Ghi tác giả, tên tài liệu, năm, phiên bản và đường dẫn nếu có.}
+% Có thể thay phần này bằng môi trường thebibliography.
+
+\phan{Phụ lục A. Dữ liệu thực nghiệm}
+\goiy{Đính kèm dữ liệu gốc và đơn vị đo của từng cột.}
+\phan{Phụ lục B. Kết quả kiểm thử}
+\goiy{Điền giá trị kỳ vọng, giá trị thu được và kết luận cho mỗi trường hợp.}
+\phan{Phụ lục C. Hướng dẫn tái lập thực nghiệm}
+\goiy{Ghi phiên bản phần mềm, nguồn dữ liệu và cách tổng hợp kết quả.}
+\end{document}

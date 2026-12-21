@@ -3,7 +3,7 @@ Parallel Computing Project – Vector Dot Product and SHA-256 Performance Analys
 
 **Nhóm 2 thành viên · HUST · C và OpenMP**
 
-Đọc [phân công](CONTRIBUTIONS.md), [quy trình Git](CONTRIBUTING.md) và [giao diện dữ liệu](docs/module_interface.md) trước khi bắt đầu.
+Đọc [phân công theo từng file](CONTRIBUTIONS.md), [quy trình Git](CONTRIBUTING.md) và [giao diện dữ liệu](docs/module_interface.md) trước khi bắt đầu.
 
 | Thư mục | Nội dung | Trạng thái |
 |---|---|---|

@@ -12,7 +12,7 @@ Clone kho sau khi nhận lời mời. Trong thư mục kho, kiểm tra danh tín
     git fetch origin
     git switch feature/experiments
 
-Nếu nhánh đã có ở máy, dùng git switch feature/experiments. Dương dùng feature/a2-validation. TV3 dùng feature/a1. Sau khi gộp PR, các việc mới nên có nhánh mới theo dạng feature/ten-viec, fix/ten-loi hoặc docs/ten-muc.
+Nếu nhánh đã có ở máy, dùng git switch feature/experiments. Dương dùng feature/a2-validation. Bảo dùng feature/a1 cho A1 và feature/experiments cho thống kê. Sau khi gộp PR, các việc mới nên có nhánh mới theo dạng feature/ten-viec, fix/ten-loi hoặc docs/ten-muc.
 
 ## Trước khi gửi PR
 1. Chạy python3 -m unittest discover -s tests -v và kiểm thử phần mình sửa.

@@ -1,7 +1,7 @@
 # Parallel-Computing-OpenMP
 Parallel Computing Project – Vector Dot Product and SHA-256 Performance Analysis using OpenMP
 
-**Nhóm 3 thành viên · HUST · C và OpenMP**
+**Nhóm 2 thành viên · HUST · C và OpenMP**
 
 Đọc [phân công](CONTRIBUTIONS.md), [quy trình Git](CONTRIBUTING.md) và [giao diện dữ liệu](docs/module_interface.md) trước khi bắt đầu.
 
@@ -26,9 +26,8 @@ Parallel Computing Project – Vector Dot Product and SHA-256 Performance Analys
 
 | Thành viên | Nhánh | Bàn giao |
 |---|---|---|
-| Phùng Ngọc Bảo | feature/experiments | Thống kê, biểu đồ, tổng hợp kết quả |
-| Nguyễn Long Dương | feature/a2-validation | Kiểm chứng A2, tài liệu và slide |
-| Thành viên 3 | feature/a1 | Tích vô hướng, kiểm thử và script chạy |
+| Phùng Ngọc Bảo | feature/a1, feature/experiments | A1, thống kê, biểu đồ, chương 1, 3, 5 |
+| Nguyễn Long Dương | feature/a2-validation | Kiểm chứng A2, tài liệu, slide, chương 2, 4, 6 |
 
 Xem [checklist B và B.1](docs/checklist.md), [phiếu môi trường](docs/environment.md), [nguồn và giấy phép](docs/SOURCES.md) và [khai báo AI](AI_USAGE.md).
 

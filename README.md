@@ -11,7 +11,7 @@ Parallel Computing Project – Vector Dot Product and SHA-256 Performance Analys
 | src/a2 | Kiểm chứng SHA-256 trên dữ liệu giả lập | Có ghi chú phạm vi |
 | tests và scripts | Mẫu, kiểm thử thống kê và công cụ tổng hợp | Có thể chạy |
 | results | Nhật ký ban đầu | Chưa đủ số lần |
-| docs và slides | Báo cáo, phiếu môi trường và kế hoạch trình bày | Bản nháp |
+| docs | Định dạng dữ liệu, môi trường, nguồn và checklist | Tài liệu kỹ thuật |
 | .github | Issue, pull request, GitHub Actions | CI kiểm tra tài liệu và thống kê |
 
 ## Bắt đầu làm việc
@@ -26,8 +26,8 @@ Parallel Computing Project – Vector Dot Product and SHA-256 Performance Analys
 
 | Thành viên | Nhánh | Bàn giao |
 |---|---|---|
-| Phùng Ngọc Bảo | feature/a1, feature/experiments | Code A1 tuần tự và OpenMP, thống kê, chương 1, 3, 5 |
-| Nguyễn Long Dương | feature/a2-validation | Code kiểm chứng SHA-256 tuần tự và OpenMP, script biểu đồ, chương 2, 4, 6 |
+| Phùng Ngọc Bảo | feature/a1, feature/experiments | Code A1 tuần tự và OpenMP, thống kê |
+| Nguyễn Long Dương | feature/a2-validation | Code kiểm chứng SHA-256 tuần tự và OpenMP, script biểu đồ |
 
 Xem [checklist B và B.1](docs/checklist.md), [phiếu môi trường](docs/environment.md), [nguồn và giấy phép](docs/SOURCES.md) và [khai báo AI](AI_USAGE.md).
 
@@ -36,6 +36,6 @@ Dùng Python 3.9 trở lên, không cần thư viện ngoài.
 
     python3 scripts/summary.py tests/example.csv
 
-Dữ liệu ví dụ chỉ dùng kiểm tra. Mỗi tệp đầu vào thuộc một máy, một bản build và một phạm vi đo. Dùng cùng đơn vị giây. Thay example.csv bằng dữ liệu thật đúng cấu trúc, lưu đầu ra JSON theo từng đợt. Biên dịch docs/report.tex bằng XeLaTeX hai lần. Bản báo cáo là bản nháp, thay phần gợi ý và xác nhận thông tin trước khi nộp.
+Dữ liệu ví dụ chỉ dùng kiểm tra. Mỗi tệp đầu vào thuộc một máy, một bản build và một phạm vi đo. Dùng cùng đơn vị giây. Thay example.csv bằng dữ liệu thật đúng cấu trúc, lưu đầu ra JSON theo từng đợt.
 
-Chưa có mã nguồn hoàn chỉnh hai bài, script build/chạy, biểu đồ hay slide cuối kỳ. Bổ sung lệnh tái lập sau khi kiểm thử trên máy sạch.
+Chưa có mã nguồn hoàn chỉnh hai bài, script build/chạy, script vẽ biểu đồ. Bổ sung lệnh tái lập sau khi kiểm thử trên máy sạch.

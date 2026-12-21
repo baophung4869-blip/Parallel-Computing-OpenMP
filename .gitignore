@@ -9,3 +9,10 @@ build/
 *.lot
 __pycache__/
 .env
+
+/report/
+/reports/
+/slides/
+*.tex
+*.docx
+*.pptx

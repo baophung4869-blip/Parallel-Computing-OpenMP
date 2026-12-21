@@ -15,5 +15,5 @@
 - [ ] Ghi mã commit, CPU/GPU, RAM, lõi vật lý, luồng logic, số lõi thực dùng, hệ điều hành, compiler, cờ tối ưu, phiên bản thư viện và chính sách gắn luồng. Không suy số lõi vật lý từ số luồng WSL.
 - [ ] Phân biệt tổng thời gian, khởi tạo, tính toán, I/O. Dùng cùng phạm vi và đầu vào khi so sánh. Ghi rõ yếu tố nào được giữ cố định.
 - [ ] Đối chiếu kết quả trước khi tính speedup bằng median tuần tự chia median song song. Hiệu suất phần trăm bằng 100 lần speedup chia số luồng.
-- [ ] CSV/JSON, script biểu đồ, báo cáo PDF/Word và slide đối chiếu cùng một đợt đo.
+- [ ] CSV/JSON, script biểu đồ và kết quả kiểm thử đối chiếu cùng một đợt đo.
 - [ ] Kiểm tra ngày tạo repo, commit từng người, README, nguồn và giấy phép, AI_USAGE, CONTRIBUTIONS.

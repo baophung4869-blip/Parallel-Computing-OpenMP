@@ -1,22 +1,37 @@
-# Quy trình Git của nhóm
+# Quy trình Git cho Bảo và Dương
 
-Mỗi người dùng tài khoản riêng. Nhánh main giữ bản đã tích hợp. Mỗi thay đổi có một người khác kiểm tra. Xem CONTRIBUTIONS.md trước khi chọn tệp. Nếu sửa cột CSV, sửa hợp đồng dữ liệu và bài kiểm tra liên quan trong cùng PR.
+Dùng tài khoản riêng, cùng kiểm tra nhánh đích trước khi đẩy. Không dùng chung thư mục làm việc. Từ thư mục gốc:
 
-## Bắt đầu
-Clone kho sau khi nhận lời mời. Trong thư mục kho, kiểm tra danh tính rồi chuyển sang nhánh đã tạo trên GitHub. Ví dụ của Bảo
+~~~bash
+git status --short --branch
+git config user.name
+git config user.email
+git fetch origin
+~~~
 
-    git config user.name
-    git config user.email
-    git switch main
-    git pull --ff-only
-    git fetch origin
-    git switch feature/experiments
+Sau khi PR chuẩn bị đã được gộp vào main, chọn **một** nhánh. Bảo dùng feature/a1, Dương dùng feature/a2-validation. Với nhánh sạch chưa có commit riêng, ví dụ:
 
-Nếu nhánh đã có ở máy, dùng git switch feature/experiments. Dương dùng feature/a2-validation. Bảo dùng feature/a1 cho A1 và feature/experiments cho thống kê. Sau khi gộp PR, các việc mới nên có nhánh mới theo dạng feature/ten-viec, fix/ten-loi hoặc docs/ten-muc.
+~~~bash
+git switch feature/a1
+git merge --ff-only origin/main
+python3 scripts/check_ready.py
+~~~
 
-## Trước khi gửi PR
-1. Chạy python3 -m unittest discover -s tests -v và kiểm thử phần mình sửa.
-2. Xem git status và git diff. Dùng git add theo từng đường dẫn cụ thể rồi xem git diff --cached.
-3. Commit theo từng thay đổi có nghĩa. Ghi rõ chức năng, kiểm thử hoặc tài liệu đã thay đổi. Đẩy bằng git push -u origin HEAD.
-4. Mở PR về main. Dẫn Issue, ghi lệnh kiểm thử và kết quả. Yêu cầu người kiểm tra theo CONTRIBUTIONS.md.
-5. Sau khi review, ưu tiên merge commit để giữ các commit riêng. Ghi lại PR trong nhật ký đóng góp. Không tạo commit giả để đủ số lượng.
+Nếu Git từ chối fast-forward, dừng và xem git log --oneline --graph --all. Không reset, không ép đẩy. Nếu chưa gộp PR chuẩn bị, có thể đọc các mốc trên nhánh chore/ttss-start và làm việc trên nhánh của mình. Khi tích hợp, lấy main đã được review.
+
+## Mỗi lần hoàn thành một thay đổi
+
+Chỉ đưa vào staging các tệp đã đọc và kiểm tra. Ví dụ khi Bảo đã tích hợp mã sinh vector:
+
+~~~bash
+mkdir -p build
+gcc -std=c11 -Wall -Wextra -Isrc/a1 src/a1/gen.c tests/a1/test_gen.c -o build/test_gen && ./build/test_gen
+git add -- src/a1/gen.c src/a1/gen.h tests/a1/test_gen.c
+git diff --cached
+git commit -m "feat(a1): integrate the team's vector generator"
+git push -u origin HEAD
+~~~
+
+Gửi PR về main, ghi lệnh test, kết quả và Issue. Người còn lại review. Khi nhiều phần việc chung một Issue, dùng Refs #n cho đến PR cuối. Không ghi thời gian đo hay trạng thái PASS khi chưa chạy.
+
+Nhánh feature/experiments dùng để tích hợp phần thống kê sau khi giao diện được chốt. Chỉ một người đẩy cùng lúc. Nếu đã có thay đổi riêng thì đồng bộ qua PR thay vì ghi đè. Kết quả thử để cục bộ. Chọn lọc dữ liệu chính thức trước khi đưa vào results/verified/.

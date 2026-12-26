@@ -7,3 +7,5 @@ Mỗi thành viên cập nhật nhật ký trước khi nộp.
 |---|---|---|---|---|---|
 
 ChatGPT đã hỗ trợ chuẩn bị tài liệu quản lý, mẫu Issue và PR, workflow và kiểm thử thống kê. Nhóm cần đối chiếu lại trước khi nộp.
+
+Đợt chuẩn bị A1/A2 dùng ChatGPT để đối chiếu tên tệp TTSS/bai1, sắp xếp mốc, viết hướng dẫn và script kiểm tra môi trường. Nếu dùng bản mã tham khảo, ghi rõ tệp nào do AI hỗ trợ, phần nhóm đã sửa và cách kiểm tra. Không tự nhận commit chuẩn bị là bài lập trình của thành viên.

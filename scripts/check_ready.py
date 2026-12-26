@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = {
     'A1': ['src/a1/'+name for name in ('gen.c','gen.h','tuantu.c','tuantu.h','songsong.c',
             'songsong.h','songsong2.c','songsong2.h','schedules.c','schedules.h','main.c')]
-          + ['tests/a1/test_dot.c','scripts/build_a1.sh'],
+          + ['tests/a1/test_gen.c','tests/a1/test_dot.c','scripts/build_a1.sh'],
     'A2 / known answers': ['src/a2/integrity.py','tests/a2/test_integrity.py'],
     'A2 / optional integrity lab': ['src/a2/'+x for x in ('diff.h','diff_seq.c','diff_omp.c','main.py')]
           + ['scripts/build_a2.sh','tests/a2/test_blocks.py'],

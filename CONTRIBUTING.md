@@ -24,8 +24,9 @@ Nếu Git từ chối fast-forward, dừng và xem git log --oneline --graph --a
 Chỉ đưa vào staging các tệp đã đọc và kiểm tra. Ví dụ khi Bảo đã tích hợp mã sinh vector:
 
 ~~~bash
-gcc -std=c11 -Wall -Wextra -fsyntax-only src/a1/gen.c
-git add -- src/a1/gen.c src/a1/gen.h
+mkdir -p build
+gcc -std=c11 -Wall -Wextra -Isrc/a1 src/a1/gen.c tests/a1/test_gen.c -o build/test_gen && ./build/test_gen
+git add -- src/a1/gen.c src/a1/gen.h tests/a1/test_gen.c
 git diff --cached
 git commit -m "feat(a1): integrate the team's vector generator"
 git push -u origin HEAD

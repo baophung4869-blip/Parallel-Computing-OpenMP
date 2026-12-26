@@ -11,3 +11,21 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
       - run: test -s AI_USAGE.md && test -s CONTRIBUTIONS.md && test -s docs/module_interface.md
+      - name: Check prerequisites
+        run: python3 scripts/check_ready.py
+      - name: Check vector generator when integrated
+        if: hashFiles('tests/a1/test_gen.c') != ''
+        run: |
+          gcc -std=c11 -Wall -Wextra -Isrc/a1 src/a1/gen.c tests/a1/test_gen.c -o "$RUNNER_TEMP/test_gen"
+          "$RUNNER_TEMP/test_gen"
+      - name: Check known answers when integrated
+        if: hashFiles('tests/a2/test_integrity.py') != ''
+        run: python3 -m unittest discover -s tests/a2 -p 'test_integrity.py' -v
+      - name: Test A1 when integrated
+        if: hashFiles('scripts/build_a1.sh') != ''
+        run: bash scripts/build_a1.sh
+      - name: Test optional file comparison on CPU
+        if: hashFiles('scripts/build_a2.sh') != ''
+        run: |
+          bash scripts/build_a2.sh
+          python3 -m unittest discover -s tests/a2 -v

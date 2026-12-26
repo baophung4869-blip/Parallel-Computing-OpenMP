@@ -4,7 +4,7 @@
 
 | Phụ trách | Tệp hoặc nhóm tệp | Đầu ra có thể kiểm tra |
 |---|---|---|
-| Bảo · [#3](https://github.com/baophung4869-blip/Parallel-Computing-OpenMP/issues/3) | src/a1/gen.c, gen.h | Hai vector double, seed 42 do bộ đo đặt |
+| Bảo · [#3](https://github.com/baophung4869-blip/Parallel-Computing-OpenMP/issues/3) | src/a1/gen.c, gen.h, tests/a1/test_gen.c | Hai vector double, seed 42 do bộ đo đặt |
 | Bảo | src/a1/tuantu.c, tuantu.h | Tích vô hướng tuần tự, kiểm tra mẫu bằng 32 |
 | Bảo | src/a1/songsong.c, songsong.h | OpenMP Static và phép giảm tổng |
 | Bảo | src/a1/songsong2.c, songsong2.h | SIMD, kiểm tra phần dư và ghi nhận đường chạy |

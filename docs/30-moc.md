@@ -8,7 +8,7 @@
 
 | Mốc | Người | Việc làm | Điều kiện hoàn thành |
 |---|---|---|---|
-| 01 | Bảo | Tích hợp src/a1/gen.c và gen.h | Biên dịch riêng được và kiểm tra cùng seed tạo cùng mẫu |
+| 01 | Bảo | Tích hợp src/a1/gen.c, gen.h và tests/a1/test_gen.c | Biên dịch riêng được và kiểm tra cùng seed tạo cùng mẫu |
 | 02 | Dương | Thêm src/a2/integrity.py | Kiểm tra thông điệp đã biết và tệp đã có qua hashlib |
 | 03 | Bảo | Tích hợp src/a1/tuantu.c và tuantu.h | Mẫu tests/a1.txt có đáp án 32 |
 | 04 | Dương | Viết tests/a2/test_integrity.py | Mẫu rỗng, abc và dữ liệu đổi một byte đều đúng kỳ vọng |
@@ -24,7 +24,7 @@
 | 09 | Bảo | Bổ sung schedules.c và schedules.h | Cùng phép tính cho Dynamic và Guided |
 | 10 | Dương † | Triển khai diff_omp.c | So khớp từng khối với bản tuần tự |
 | 11 | Bảo | Viết tests/a1/test_dot.c | Có kiểm tra vector 0, số âm, độ dài lẻ và số thực |
-| 12 | Dương † | Viết tests/a2/test_blocks.py | Phát hiện các sai lệch biết trước và khối cuối ngắn |
+| 12 | Dương † | Soạn tests/a2/test_blocks.py, chạy sau mốc 16 | Phát hiện các sai lệch biết trước và khối cuối ngắn |
 
 ## Đợt 3 · Đo và xuất dữ liệu
 
@@ -65,9 +65,10 @@ Từ gốc kho, sau khi đã đưa đúng tệp vào nhánh của mình:
 
 ~~~bash
 # Bảo · mốc 01
-gcc -std=c11 -Wall -Wextra -fsyntax-only src/a1/gen.c
+mkdir -p build
+gcc -std=c11 -Wall -Wextra -Isrc/a1 src/a1/gen.c tests/a1/test_gen.c -o build/test_gen && ./build/test_gen
 # Dương · mốc 02 và 04
 python3 -m unittest discover -s tests/a2 -p 'test_integrity.py' -v
 ~~~
 
-Kiểm tra cú pháp chỉ là bước đầu. Xác nhận số test thực sự chạy và kết quả trước khi đánh dấu hoàn thành.
+Xác nhận số test thực sự chạy và kết quả trước khi đánh dấu hoàn thành.

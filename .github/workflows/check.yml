@@ -6,6 +6,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
       - run: test -s AI_USAGE.md && test -s CONTRIBUTIONS.md && test -s docs/module_interface.md

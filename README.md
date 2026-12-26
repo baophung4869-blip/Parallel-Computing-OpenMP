@@ -1,41 +1,43 @@
 # Parallel-Computing-OpenMP
-Parallel Computing Project – Vector Dot Product and SHA-256 Performance Analysis using OpenMP
 
-**Nhóm 2 thành viên · HUST · C và OpenMP**
+**HUST · Lập trình tính toán song song · Phùng Ngọc Bảo & Nguyễn Long Dương**
 
-Đọc [phân công theo từng file](CONTRIBUTIONS.md), [quy trình Git](CONTRIBUTING.md) và [giao diện dữ liệu](docs/module_interface.md) trước khi bắt đầu.
+[30 mốc phát triển](docs/30-moc.md) · [Phân công](CONTRIBUTIONS.md) · [Quy trình Git](CONTRIBUTING.md) · [Tiêu chí B và B.1](docs/checklist.md)
 
-| Thư mục | Nội dung | Trạng thái |
-|---|---|---|
-| src/a1 | Tích vô hướng hai vector | Có dữ liệu nhỏ, chờ mã |
-| src/a2 | Kiểm chứng SHA-256 trên dữ liệu giả lập | Có ghi chú phạm vi |
-| tests và scripts | Mẫu, kiểm thử thống kê và công cụ tổng hợp | Có thể chạy |
-| results | Nhật ký ban đầu | Chưa đủ số lần |
-| docs | Định dạng dữ liệu, môi trường, nguồn và checklist | Tài liệu kỹ thuật |
-| .github | Issue, pull request, GitHub Actions | CI kiểm tra tài liệu và thống kê |
+## Bắt đầu từ đây
 
-## Bắt đầu làm việc
+Kho tách công việc lập trình và thực nghiệm khỏi phần soạn báo cáo. Bản chuẩn bị gồm quy ước, kiểm tra môi trường, dữ liệu mẫu và công cụ thống kê cũ. Các file C, CUDA và bộ đo mới do từng thành viên tích hợp sau khi kiểm thử.
 
-1. Nhận lời mời vào kho và clone bằng tài khoản GitHub cá nhân.
-2. Chọn việc trong [Issues](https://github.com/baophung4869-blip/Parallel-Computing-OpenMP/issues) rồi chuyển sang nhánh phụ trách.
-3. Chạy kiểm thử trước khi mở Pull Request về main.
+| Phần | Người viết chính | Nhánh | Việc đầu tiên |
+|---|---|---|---|
+| [A1 · Tích vô hướng](src/a1/README.md) | Phùng Ngọc Bảo | feature/a1 | Đưa gen.c và gen.h từ TTSS/bai1 vào src/a1 |
+| [A2 · Kiểm chứng dữ liệu](src/a2/README.md) | Nguyễn Long Dương | feature/a2-validation | Kiểm tra các mẫu SHA-256 có đáp án |
+| [Thống kê và đo](docs/module_interface.md) | Bảo và Dương | feature/experiments | Chốt lược đồ CSV và kiểm tra đủ 5 lượt |
 
-    git clone https://github.com/baophung4869-blip/Parallel-Computing-OpenMP.git
-    cd Parallel-Computing-OpenMP
-    python3 -m unittest discover -s tests -v
+Phần kiểm tra tính toàn vẹn tệp trên CPU/CUDA là **đề xuất riêng cần xác nhận**. Nó không phải kết quả của đề tài dò mật khẩu. Không thay đổi tên đề tài hoặc dùng số liệu của hai bài khác nhau cho nhau.
 
-| Thành viên | Nhánh | Bàn giao |
-|---|---|---|
-| Phùng Ngọc Bảo | feature/a1, feature/experiments | Code A1 tuần tự và OpenMP, thống kê |
-| Nguyễn Long Dương | feature/a2-validation | Code kiểm chứng SHA-256 tuần tự và OpenMP, script biểu đồ |
+### Chuẩn bị trên WSL
 
-Xem [checklist B và B.1](docs/checklist.md), [phiếu môi trường](docs/environment.md), [nguồn và giấy phép](docs/SOURCES.md) và [khai báo AI](AI_USAGE.md).
+Nếu chưa có bản sao, chạy hai lệnh đầu. Nếu đã clone, mở terminal ở thư mục gốc và chạy từ dòng thứ ba.
 
-## Chạy thử phần thống kê
-Dùng Python 3.9 trở lên, không cần thư viện ngoài.
+~~~bash
+git clone https://github.com/baophung4869-blip/Parallel-Computing-OpenMP.git
+cd Parallel-Computing-OpenMP
+git status --short --branch
+python3 scripts/check_ready.py
+python3 -m unittest discover -s tests -v
+~~~
 
-    python3 scripts/summary.py tests/example.csv
+Bảo bắt đầu ở mốc 01, Dương bắt đầu ở mốc 02. Đọc [cách đồng bộ nhánh](CONTRIBUTING.md) trước khi đưa code vào. Bản kiểm tra môi trường không sửa máy và không commit.
 
-Dữ liệu ví dụ chỉ dùng kiểm tra. Mỗi tệp đầu vào thuộc một máy, một bản build và một phạm vi đo. Dùng cùng đơn vị giây. Thay example.csv bằng dữ liệu thật đúng cấu trúc, lưu đầu ra JSON theo từng đợt.
+### Sau khi tích hợp bộ đo
 
-Chưa có mã nguồn hoàn chỉnh hai bài, script build/chạy, script vẽ biểu đồ. Bổ sung lệnh tái lập sau khi kiểm thử trên máy sạch.
+~~~bash
+bash run.sh test
+bash run.sh quick
+bash run.sh full
+~~~
+
+Chế độ test kiểm tra mã. Quick chạy thử trên bộ nhỏ. Full ghi số liệu vào một thư mục mới trong results/local/. Chỉ chọn tùy chọn GPU sau khi xác nhận phạm vi A2, phần cứng và môi trường. Xem [hướng dẫn đo](docs/module_interface.md). Script scripts/summary.py vẫn dành cho định dạng cũ trong tests/example.csv.
+
+Không đưa file thực thi, mã định danh riêng của máy hoặc kết quả thử chưa kiểm tra lên main. Chọn dữ liệu đủ điều kiện và ghi [môi trường](docs/environment.md), [nguồn](docs/SOURCES.md), [sử dụng AI](AI_USAGE.md) và [đóng góp thực tế](CONTRIBUTIONS.md).

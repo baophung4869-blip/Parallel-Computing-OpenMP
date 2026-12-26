@@ -16,3 +16,11 @@ __pycache__/
 *.tex
 *.docx
 *.pptx
+*.obj
+*.so
+*.dll
+*.a
+*.pdb
+*.zip
+/results/local/
+.venv/

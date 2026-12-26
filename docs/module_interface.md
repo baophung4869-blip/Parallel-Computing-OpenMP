@@ -1,13 +1,14 @@
-# Giao diện dữ liệu dùng chung
+# Quy ước dữ liệu và đo thời gian
+
 ## A1
-tests/a1.txt chứa bốn dòng gồm N, N phần tử của x, N phần tử của y và tích vô hướng kỳ vọng. Với số thực, nhóm ghi rõ ngưỡng sai số tuyệt đối và tương đối. Bản tuần tự và OpenMP dùng cùng đầu vào. Ghi seed khi sinh dữ liệu.
+Hai vector double cùng N, seed 42. Dùng cùng thư viện C, compiler và cờ tối ưu cho mỗi đợt đo. Mẫu tests/a1.txt có bốn dòng gồm N, hai vector và kết quả 32. Phân biệt bản tuần tự và OpenMP một luồng. So với tham chiếu long double, ngưỡng tuyệt đối đề xuất là 1e-10 × (1 + |giá trị tham chiếu|).
 
 ## A2
-Tài liệu kiểm chứng ghi mã mẫu công khai, nguồn, kết quả mong đợi, kết quả đối chiếu và trạng thái. Ba quan sát ban đầu trong results/ được giữ nguyên. Chưa xem đó là bộ đo hoàn chỉnh.
+Dữ liệu kiểm chứng có đáp án chuẩn. Phương án kiểm tra toàn vẹn tệp chỉ dùng khi nhóm xác nhận. SHA-256 toàn tệp do thư viện chuẩn CPU tính. Tác vụ trên GPU nếu có là đối chiếu hai ảnh dữ liệu cùng độ dài và trả số byte khác nhau trong từng khối. Ghi riêng phạm vi truyền dữ liệu và thực thi. Không quy đổi số luồng CUDA thành số lõi CPU.
 
-## Tệp thời gian
-Mỗi tệp dành cho một bài, một máy, một build và một phạm vi đo. Ghi điều kiện trong docs/environment.md. CSV UTF-8, có tiêu đề, dấu phẩy phân cột và dấu chấm thập phân. Xem tests/example.csv.
-- size là nhãn quy mô, variant là tên phiên bản.
-- threads là số luồng, cores là số lõi dùng cho cấu hình đo.
-- repeat là số nguyên dương duy nhất trong cấu hình. seconds là thời gian dương hữu hạn tính theo giây.
-- Khóa nhóm là (size, variant, threads, cores). Mỗi nhóm cần từ 5 lần đo. JSON trả về n, median_s, min_s và max_s.
+## Số liệu chung
+- Chế độ quick để kiểm tra luồng xử lý. Chế độ full cần ba quy mô, ít nhất năm lượt mỗi cấu hình. Ghi rõ giới hạn tài nguyên.
+- Mỗi đợt dùng thư mục mới. Mỗi bài có raw.csv riêng với kích thước, phiên bản, số luồng CPU (trống với CUDA), chỉ số lượt, thời gian tính và thời gian tổng bằng giây, trạng thái kiểm tra.
+- Tổng hợp ra summary.csv và summary.json. Trung vị, min và max theo mili giây. Speedup bằng trung vị tuần tự chia trung vị của bản cần đo trên cùng bài, cùng quy mô và cùng phạm vi. Efficiency theo phần trăm bằng 100 × speedup / số luồng CPU. Ghi riêng tỷ số so với 1 luồng cùng phiên bản khi có SIMD.
+- Phạm vi tính riêng loại trừ I/O, khởi tạo và kiểm chứng. Thời gian tổng đo trực tiếp, không cộng các trung vị. Chỉ dùng cùng đơn vị công việc khi so thông lượng.
+- Định dạng cũ của scripts/summary.py chỉ áp dụng tests/example.csv, cột size,variant,threads,cores,repeat,seconds. Đầu ra JSON tính theo giây. Không đưa bảng gốc mới vào script cũ.

@@ -104,7 +104,7 @@ static int run_scopes(size_t n,
                       int p,
                       long double ref,
                       const char *names[],
-                      const char *path) {
+                      const char *path, int full) {
 
     FILE *out = fopen(path, "wx");
 
@@ -121,14 +121,86 @@ static int run_scopes(size_t n,
 
     puts("run\tmethod\tp\tinit_ms\tfirst_ms\tio_ms\ttotal_ms\twarm_ms");
 
+    /* Full benchmark configuration */
+    const int teams[] = {1, 2, 4, 6, 8, 12};
+
+    enum {
+        NT = sizeof teams / sizeof teams[0]
+    };
+
+    typedef struct {
+        int mode;
+        int threads;
+    } Job;
+
+    /* One sequential baseline per data size */
+    Job jobs[1 + (METHODS - 1) * NT] = {
+        {SEQ, 1}
+    };
+
+    int count = 1;
+
+    /* Build execution configurations */
+    for (int j = 0; j < (full ? NT : 1); ++j) {
+
+        int t = full ? teams[j] : p;
+
+        int actual = 0;
+
+        #pragma omp parallel num_threads(t)
+        {
+            #pragma omp single
+            actual = omp_get_num_threads();
+        }
+
+        if (actual != t) {
+
+            fprintf(stderr,
+                    "Requested %d threads, got %d\n",
+                    t, actual);
+
+            fclose(out);
+            return 2;
+        }
+
+        for (int m = STATIC; m <= GUIDED; ++m) {
+
+            jobs[count++] = (Job){m, t};
+        }
+    }
+
+    /* Independent seed for execution order */
+    unsigned state = 42;
+
     for (int r = 0; r < RUNS; ++r) {
 
-        for (int k = 0; k < METHODS; ++k) {
+        if (full) {
 
-            /* Rotate execution order */
-            int m = (r + k) % METHODS;
+            fprintf(stderr,
+                    "N=%zu | round %d/%d\n",
+                    n, r + 1, RUNS);
 
-            int team = m == SEQ ? 1 : p;
+            /* Shuffle execution order */
+            for (int i = count - 1; i > 0; --i) {
+
+                state = 1664525u * state + 1013904223u;
+
+                int j = state % (i + 1);
+
+                Job tmp = jobs[i];
+                jobs[i] = jobs[j];
+                jobs[j] = tmp;
+            }
+        }
+
+        for (int k = 0; k < count; ++k) {
+
+            Job job = jobs[
+                full ? k : (r + k) % count
+            ];
+
+            int m = job.mode;
+            int team = job.threads;
 
             /* PHASE 1: Initialization */
             double t0 = omp_get_wtime();
@@ -220,7 +292,18 @@ static int run_scopes(size_t n,
 
 int main(int argc, char **argv) {
 
-    const size_t n = 1000000;
+    size_t n = 1000000;
+
+    int full = argc == 4 && strcmp(argv[1], "--full") == 0;
+
+    if (full) {
+        if (!strcmp(argv[2], "10000"))
+            n = 10000;
+        else if (!strcmp(argv[2], "10000000"))
+            n = 10000000;
+        else if (strcmp(argv[2], "1000000"))
+            return 2;
+    }
     const int p = 4;
 
     const char *names[] = {
@@ -283,16 +366,19 @@ int main(int argc, char **argv) {
         free(a);
         free(b);
 
+        if (full)
+            return run_scopes(n, p, ref, names, argv[3], 1);
+
         if (argc == 3 &&
             strcmp(argv[1], "--scopes") == 0) {
 
             return run_scopes(
-                n, p, ref, names, argv[2]
+                n, p, ref, names, argv[2], 0
             );
         }
 
         fprintf(stderr,
-                "Usage: a1 [--scopes NEW_FILE.tsv]\n");
+                "Usage: a1 [--scopes FILE | --full N FILE]\n");
 
         return 2;
     }

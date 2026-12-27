@@ -1,0 +1,56 @@
+{
+  "sizes": [
+    10000,
+    1000000,
+    10000000
+  ],
+  "threads": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    12
+  ],
+  "seed": 42,
+  "runs": 5,
+  "batch": 10,
+  "chunk": 256,
+  "os": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "python": "3.14.4",
+  "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           39 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  12\nOn-line CPU(s) list:                     0-11\nVendor ID:                               GenuineIntel\nModel name:                              12th Gen Intel(R) Core(TM) i5-12450HX\nCPU family:                              6\nModel:                                   151\nThread(s) per core:                      2\nCore(s) per socket:                      6\nSocket(s):                               1\nStepping:                                2\nBogoMIPS:                                5376.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology tsc_reliable nonstop_tsc cpuid tsc_known_freq pni pclmulqdq vmx ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves avx_vnni vnmi umip waitpkg gfni vaes vpclmulqdq rdpid movdiri movdir64b fsrm md_clear serialize ibt flush_l1d arch_capabilities\nVirtualization:                          VT-x\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               288 KiB (6 instances)\nL1i cache:                               192 KiB (6 instances)\nL2 cache:                                7.5 MiB (6 instances)\nL3 cache:                                12 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-11\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Mitigation; Clear Register File\nVulnerability Retbleed:                  Mitigation; Enhanced IBRS\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "ram": "MemTotal:        7983888 kB",
+  "compiler": "gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+  "libgomp": "libgomp1:amd64\t16-20260322-1ubuntu1.1",
+  "build": "#!/usr/bin/env bash\n\nset -euo pipefail\n\ncd \"$(dirname \"$0\")/..\"\n\ndest=\"${1:-build}\"\n\nmkdir -p \"$dest\"\n\necho \"==========================================\"\necho \"          BUILD A1 BENCHMARK\"\necho \"==========================================\"\n\ngcc -std=c11 -O2 -Wall -Wextra -fopenmp -Isrc/a1 \\\n    src/a1/main.c \\\n    src/a1/gen.c \\\n    src/a1/tuantu.c \\\n    src/a1/songsong.c \\\n    src/a1/songsong2.c \\\n    src/a1/schedules.c \\\n    -lm -o \"$dest/a1\"\n\necho \"Build successful.\"\necho \"Executable: $dest/a1\"\n",
+  "omp": {},
+  "sources": {
+    "gen.c": "44ebc796ce51383f52f1e6bd038e1c207955af5b51dd40779ba0248745b3e30b",
+    "gen.h": "2d7ad0d0fb0191adc962903de01938f321705227872caa18166e8f622cc09172",
+    "main.c": "6bac31c1f566a7f5eb58da74c4382ecc760716323a02d491f070f5cc0aaf54be",
+    "schedules.c": "360986bc1bc3e24e3930063c18baac53badfd243c5986e186ffd30ba9b96b125",
+    "schedules.h": "b3ac3fdcd5f1f36e24ba306c8457d0e864400f5e4384005cd54317133e43c17b",
+    "songsong.c": "8bdea5b10a0c6f593e442984db0e70547333e3b3d9dac8a9fba2a24754ddfddc",
+    "songsong.h": "05ed0bf8705383c1128bba28d732482f391675f9de149cf045b956fced55ece2",
+    "songsong2.c": "a19dbc5a30007204dd9c59c2e2621994b680e37b37930dc5c7ab6e43dff77a79",
+    "songsong2.h": "3a8a530263fbb7e746f12322c93a4dadb08b03ede83da14cda7a7c4751686d42",
+    "tuantu.c": "36c6c1ab2f77e8623140ae58b87ddb30203f40294469b4fe3e0194619257a6be",
+    "tuantu.h": "7cf18102960d2f001b31ac482425bbe5d878f6a77b75c8e4e6597d8c2656d758",
+    "build_a1.sh": "076f51685336709b603a46b27e94314b94c947fe48142448afdc991d31ef6534",
+    "run_a1.py": "d259ceccc5643c324ed5584f70ae5b2b349ad8a946bd95d2ed9aee3128caa004"
+  }
+}
